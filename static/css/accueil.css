@@ -1,0 +1,178 @@
+/* ===== accueil.css ===== */
+/* Styles uniquement pour la page d'accueil */
+
+/* Section héros */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #1a5276, #2980b9);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    gap: 30px;
+}
+
+.hero-texte {
+    flex: 1;
+}
+
+.hero-texte h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.couleur-verte {
+    color: #2ecc71;
+}
+
+.sous-titre {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.hero-boutons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Grands boutons du héros */
+.grand-bouton {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.grand-bouton:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.grand-bouton.vert {
+    background-color: #27ae60;
+    color: white;
+}
+
+.grand-bouton.blanc {
+    background-color: white;
+    color: #1a5276;
+}
+
+/* Illustration héros */
+.hero-image {
+    flex: 0 0 auto;
+}
+
+.illustration-hero {
+    font-size: 120px;
+    animation: flottement 3s ease-in-out infinite;
+}
+
+@keyframes flottement {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Section fonctionnalités */
+.fonctionnalites {
+    margin-bottom: 40px;
+}
+
+.titre-section {
+    text-align: center;
+    font-size: 28px;
+    color: #1a5276;
+    margin-bottom: 30px;
+}
+
+.cartes-fonctionnalites {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.carte-fonctionnalite {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    flex: 1;
+    min-width: 220px;
+    max-width: 300px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carte-fonctionnalite:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.icone-carte {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.carte-fonctionnalite h3 {
+    color: #1a5276;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.carte-fonctionnalite ul {
+    list-style: none;
+    text-align: left;
+}
+
+.carte-fonctionnalite ul li {
+    padding: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.carte-fonctionnalite ul li::before {
+    content: "✓ ";
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Section statistiques */
+.statistiques {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    padding: 40px;
+    background-color: #1a5276;
+    border-radius: 12px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+.stat-chiffre {
+    font-size: 48px;
+    font-weight: 700;
+    color: #2ecc71;
+}
+
+.stat-label {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-top: 5px;
+}

@@ -1,0 +1,29 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Publier un cours{% endblock %}
+{% block css_extra %}<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">{% endblock %}
+{% block contenu %}
+<div class="page-formulaire">
+    <div class="boite-formulaire large">
+        <h2 class="titre-formulaire">Publier un cours</h2>
+        <p class="sous-titre-formulaire">Classe : <strong>{{ classe.nom }}</strong></p>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="champ-groupe">
+                <label>Titre du cours *</label>
+                <input type="text" name="titre" placeholder="Ex: Introduction à Python" required>
+            </div>
+            <div class="champ-groupe">
+                <label>Contenu *</label>
+                <textarea name="contenu" rows="8" placeholder="Écrivez le contenu du cours ici..." required></textarea>
+            </div>
+            <div class="champ-groupe">
+                <label>Fichier (facultatif)</label>
+                <input type="file" name="fichier">
+            </div>
+            <button type="submit" class="bouton-soumettre">Publier le cours</button>
+        </form>
+        <p class="lien-bas"><a href="{% url 'detail_classe' classe.pk %}">← Retour à la classe</a></p>
+    </div>
+</div>
+{% endblock %}

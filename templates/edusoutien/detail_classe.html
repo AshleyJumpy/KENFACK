@@ -1,0 +1,176 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+
+{% block titre %}EduSoutien - {{ classe.nom }}{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/classe.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-classe">
+
+    <!-- En-tête de la classe -->
+    <div class="classe-entete">
+        <div class="classe-info">
+            <h1>{{ classe.nom }}</h1>
+            <span class="badge-matiere grand">{{ classe.matiere }}</span>
+            {% if est_enseignant %}
+                <span class="code-acces-affichage">
+                    Code : <strong>{{ classe.code_acces }}</strong>
+                </span>
+            {% endif %}
+        </div>
+        <a href="{% url 'tableau_de_bord' %}" class="bouton-retour">← Retour</a>
+    </div>
+
+    <!-- Onglets de navigation -->
+    <div class="onglets">
+        <button class="onglet actif" onclick="afficherSection('cours')">📖 Cours</button>
+        <button class="onglet" onclick="afficherSection('devoirs')">📝 Devoirs</button>
+        {% if est_enseignant %}
+            <button class="onglet" onclick="afficherSection('eleves')">👥 Élèves</button>
+        {% endif %}
+    </div>
+
+    <!-- SECTION COURS -->
+    <div id="section-cours" class="section-onglet active">
+
+        {% if est_enseignant %}
+            <div class="entete-section">
+                <h2>Cours publiés</h2>
+                <a href="{% url 'publier_cours' classe.pk %}" class="bouton-action vert">
+                    + Publier un cours
+                </a>
+            </div>
+        {% else %}
+            <h2>Cours disponibles</h2>
+        {% endif %}
+
+        {% if cours_liste %}
+            <div class="liste-cours">
+                {% for cours in cours_liste %}
+                    <div class="carte-cours">
+                        <div class="cours-icone">📄</div>
+                        <div class="cours-details">
+                            <h3>{{ cours.titre }}</h3>
+                            <p class="cours-date">Publié le {{ cours.date_publication|date:"d/m/Y" }}</p>
+                            <p class="cours-contenu-apercu">
+                                {{ cours.contenu|truncatechars:150 }}
+                            </p>
+                            {% if cours.fichier %}
+                                <a href="{{ cours.fichier.url }}" class="lien-fichier" target="_blank">
+                                    📎 Télécharger le fichier
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="zone-vide">
+                <p>Aucun cours publié pour le moment.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- SECTION DEVOIRS -->
+    <div id="section-devoirs" class="section-onglet">
+
+        {% if est_enseignant %}
+            <div class="entete-section">
+                <h2>Devoirs</h2>
+                <a href="{% url 'creer_devoir' classe.pk %}" class="bouton-action orange">
+                    + Créer un devoir
+                </a>
+            </div>
+        {% else %}
+            <h2>Devoirs à faire</h2>
+        {% endif %}
+
+        {% if devoirs_liste %}
+            <div class="liste-devoirs">
+                {% for devoir in devoirs_liste %}
+                    <div class="carte-devoir">
+                        <div class="devoir-entete">
+                            <h3>{{ devoir.titre }}</h3>
+                            <span class="date-limite">📅 Limite : {{ devoir.date_limite|date:"d/m/Y" }}</span>
+                        </div>
+                        <p>{{ devoir.description }}</p>
+
+                        {% if not est_enseignant %}
+                            <a href="{% url 'soumettre_devoir' devoir.pk %}" class="bouton-petit vert">
+                                Soumettre
+                            </a>
+                        {% else %}
+                            <!-- Enseignant voit les soumissions -->
+                            <div class="soumissions-liste">
+                                <p class="titre-soumissions">
+                                    {{ devoir.soumissions.count }} soumission(s)
+                                </p>
+                                {% for soumission in devoir.soumissions.all %}
+                                    <div class="soumission-item">
+                                        <span>{{ soumission.eleve.first_name }} {{ soumission.eleve.last_name }}</span>
+                                        {% if soumission.note %}
+                                            <span class="note-affichee">{{ soumission.note }}/20</span>
+                                        {% else %}
+                                            <a href="{% url 'corriger_devoir' soumission.pk %}" class="bouton-petit orange">
+                                                Corriger
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="zone-vide">
+                <p>Aucun devoir pour le moment.</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- SECTION ÉLÈVES (enseignant seulement) -->
+    {% if est_enseignant %}
+    <div id="section-eleves" class="section-onglet">
+        <h2>Élèves inscrits ({{ eleves_inscrits.count }})</h2>
+
+        {% if eleves_inscrits %}
+            <table class="tableau-eleves">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom complet</th>
+                        <th>Nom d'utilisateur</th>
+                        <th>Date d'inscription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscription in eleves_inscrits %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ inscription.eleve.first_name }} {{ inscription.eleve.last_name }}</td>
+                            <td>{{ inscription.eleve.username }}</td>
+                            <td>{{ inscription.date_inscription|date:"d/m/Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="zone-vide">
+                <p>Aucun élève inscrit pour le moment.</p>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/classe.js' %}"></script>
+{% endblock %}

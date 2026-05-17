@@ -1,0 +1,206 @@
+/* ===== formulaires.css ===== */
+/* Styles pour inscription, connexion, et tous les formulaires */
+
+/* Page entière centrée */
+.page-formulaire {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px;
+}
+
+/* Boite du formulaire */
+.boite-formulaire {
+    background-color: white;
+    border-radius: 12px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* Version large pour les formulaires avec beaucoup de contenu */
+.boite-formulaire.large {
+    max-width: 700px;
+}
+
+/* Titre du formulaire */
+.titre-formulaire {
+    font-size: 26px;
+    color: #1a5276;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.sous-titre-formulaire {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Un groupe champ (label + input) */
+.champ-groupe {
+    margin-bottom: 18px;
+}
+
+.champ-groupe label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+/* Style des champs de saisie */
+.champ-groupe input[type="text"],
+.champ-groupe input[type="email"],
+.champ-groupe input[type="password"],
+.champ-groupe input[type="number"],
+.champ-groupe input[type="date"],
+.champ-groupe input[type="file"],
+.champ-groupe textarea,
+.champ-groupe select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+    outline: none;
+    background-color: #fafafa;
+}
+
+.champ-groupe input:focus,
+.champ-groupe textarea:focus {
+    border-color: #2980b9;
+    background-color: white;
+}
+
+.champ-groupe textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Message d'erreur sur un champ */
+.erreur-champ {
+    color: #c0392b;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Ligne avec deux champs côte à côte */
+.ligne-deux-champs {
+    display: flex;
+    gap: 15px;
+}
+
+.ligne-deux-champs .champ-groupe {
+    flex: 1;
+}
+
+/* Choix de rôle (radio buttons) */
+.choix-role {
+    display: flex;
+    gap: 20px;
+}
+
+.choix-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    flex: 1;
+    justify-content: center;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.choix-radio:hover {
+    border-color: #2980b9;
+    background-color: #eaf3fb;
+}
+
+.choix-radio input[type="radio"] {
+    width: auto;
+}
+
+.radio-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Bouton soumettre */
+.bouton-soumettre {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a5276;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+
+.bouton-soumettre:hover {
+    background-color: #154360;
+}
+
+/* Lien en bas du formulaire */
+.lien-bas {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.lien-bas a {
+    color: #2980b9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lien-bas a:hover {
+    text-decoration: underline;
+}
+
+/* Bloc d'info devoir */
+.info-devoir {
+    background-color: #eaf3fb;
+    border-left: 4px solid #2980b9;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.info-devoir h3 {
+    color: #1a5276;
+    margin-bottom: 8px;
+}
+
+.info-devoir .date-limite {
+    color: #c0392b;
+    font-weight: 600;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Réponse d'un élève (pour corriger) */
+.reponse-eleve {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 10px 0 20px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}

@@ -1,0 +1,244 @@
+/* ===== classe.css ===== */
+/* Styles pour la page de détail d'une classe */
+
+.page-classe {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* En-tête de la classe */
+.classe-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.classe-info h1 {
+    font-size: 28px;
+    color: #1a5276;
+    margin-bottom: 8px;
+}
+
+.classe-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.code-acces-affichage {
+    font-size: 14px;
+    background-color: #fef9e7;
+    border: 1px solid #f1c40f;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #9a7d0a;
+}
+
+/* Onglets de navigation */
+.onglets {
+    display: flex;
+    gap: 5px;
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 25px;
+}
+
+.onglet {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    color: #888;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.onglet:hover {
+    color: #1a5276;
+}
+
+.onglet.actif {
+    color: #1a5276;
+    border-bottom-color: #1a5276;
+}
+
+/* Sections onglets */
+.section-onglet {
+    display: none;
+}
+
+.section-onglet.active {
+    display: block;
+}
+
+/* En-tête d'une section avec bouton */
+.entete-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.entete-section h2 {
+    font-size: 20px;
+    color: #1a5276;
+}
+
+/* Liste des cours */
+.liste-cours {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.carte-cours {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border-left: 4px solid #2980b9;
+}
+
+.cours-icone {
+    font-size: 35px;
+    flex-shrink: 0;
+}
+
+.cours-details {
+    flex: 1;
+}
+
+.cours-details h3 {
+    color: #1a5276;
+    margin-bottom: 5px;
+    font-size: 17px;
+}
+
+.cours-date {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.cours-contenu-apercu {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.lien-fichier {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.lien-fichier:hover {
+    text-decoration: underline;
+}
+
+/* Liste des devoirs */
+.liste-devoirs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.carte-devoir {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-left: 4px solid #e67e22;
+}
+
+.devoir-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.devoir-entete h3 {
+    color: #1a5276;
+    font-size: 17px;
+}
+
+.date-limite {
+    font-size: 13px;
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.carte-devoir > p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Liste des soumissions d'un devoir (vue enseignant) */
+.soumissions-liste {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+}
+
+.titre-soumissions {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.soumission-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 14px;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+/* Tableau des élèves */
+.tableau-eleves {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.tableau-eleves thead {
+    background-color: #1a5276;
+    color: white;
+}
+
+.tableau-eleves th,
+.tableau-eleves td {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tableau-eleves td {
+    border-bottom: 1px solid #eee;
+}
+
+.tableau-eleves tbody tr:hover {
+    background-color: #eaf3fb;
+}

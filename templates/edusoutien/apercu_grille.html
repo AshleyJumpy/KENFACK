@@ -1,0 +1,82 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Aperçu grille{% endblock %}
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">
+<link rel="stylesheet" href="{% static 'css/grille.css' %}">
+{% endblock %}
+
+{% block contenu %}
+<div class="page-formulaire">
+    <div class="boite-formulaire large">
+        <h2 class="titre-formulaire">✨ Grille générée automatiquement</h2>
+        <p class="sous-titre-formulaire">Devoir : <strong>{{ devoir.titre }}</strong></p>
+
+        {% if erreur_ia %}
+            <div class="message message-warning">
+                IA non disponible. Voici une grille standard générée automatiquement.
+            </div>
+        {% else %}
+            <div class="message message-success">
+                Grille générée par l'IA ! Vous pouvez la modifier avant de sauvegarder.
+            </div>
+        {% endif %}
+
+        <!-- Formulaire de modification et sauvegarde -->
+        <form method="POST" action="{% url 'sauvegarder_grille' devoir.pk %}">
+            {% csrf_token %}
+
+            <div class="section-grille">
+                <div class="grille-entete">
+                    <h3>Critères d'évaluation</h3>
+                    <span class="total-points-affichage">
+                        Total : <strong id="total-pts">0</strong> / 20 pts
+                    </span>
+                </div>
+
+                <div id="liste-criteres">
+                    {% for critere in criteres %}
+                        <div class="ligne-critere">
+                            <input type="text" name="critere_titre[]"
+                                   value="{{ critere.titre }}"
+                                   class="input-critere-titre">
+                            <input type="text" name="critere_description[]"
+                                   value="{{ critere.description }}"
+                                   class="input-critere-desc">
+                            <input type="number" name="critere_points[]"
+                                   value="{{ critere.points_max }}"
+                                   min="0" max="20" step="0.5"
+                                   class="input-critere-pts"
+                                   onchange="calculerTotal()">
+                            <button type="button" class="btn-supprimer-critere"
+                                    onclick="supprimerCritere(this)">✕</button>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="boutons-grille">
+                    <button type="button" class="btn-ajouter-critere" onclick="ajouterCritere()">
+                        + Ajouter un critère
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="bouton-soumettre">
+                💾 Sauvegarder cette grille
+            </button>
+        </form>
+
+        <p class="lien-bas">
+            <a href="{% url 'detail_classe' devoir.classe.pk %}">← Annuler</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/grille.js' %}"></script>
+<script>
+    // Calculer le total au chargement
+    document.addEventListener('DOMContentLoaded', calculerTotal);
+</script>
+{% endblock %}

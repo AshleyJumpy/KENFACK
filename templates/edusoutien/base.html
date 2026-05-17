@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titre %}EduSoutien{% endblock %}</title>
+
+    <!-- CSS commun à toutes les pages -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    <!-- CSS spécifique à la page -->
+    {% block css_extra %}{% endblock %}
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <nav class="navbar">
+        <div class="navbar-gauche">
+            <a href="{% url 'accueil' %}" class="logo">
+                📚 EduSoutien
+            </a>
+        </div>
+
+        <div class="navbar-droite">
+            {% if user.is_authenticated %}
+                <span class="bonjour">Bonjour, {{ user.first_name }}</span>
+                <a href="{% url 'tableau_de_bord' %}" class="btn-nav">Tableau de bord</a>
+                <a href="{% url 'mes_notes' %}" class="btn-nav">Mes notes</a>
+                <a href="{% url 'deconnexion' %}" class="btn-nav btn-rouge">Déconnexion</a>
+            {% else %}
+                <a href="{% url 'connexion' %}" class="btn-nav">Connexion</a>
+                <a href="{% url 'inscription' %}" class="btn-nav btn-vert">Inscription</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- MESSAGES (succès, erreurs, avertissements) -->
+    {% if messages %}
+        <div class="messages-zone">
+            {% for message in messages %}
+                <div class="message message-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="contenu-principal">
+        {% block contenu %}{% endblock %}
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="pied-page">
+        <p>© 2026 EduSoutien - Application de soutien scolaire</p>
+        <p>Réalisé par Kenfack Arold - ISSAM</p>
+    </footer>
+
+    <!-- JavaScript commun -->
+    <script src="{% static 'js/base.js' %}"></script>
+    {% block js_extra %}{% endblock %}
+
+</body>
+</html>

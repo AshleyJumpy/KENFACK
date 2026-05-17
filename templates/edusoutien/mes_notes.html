@@ -1,0 +1,45 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Mes notes{% endblock %}
+{% block css_extra %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block contenu %}
+<div class="page-dashboard">
+    <div class="dashboard-entete">
+        <h1>📊 Mes notes</h1>
+        <a href="{% url 'tableau_de_bord' %}" class="bouton-retour">← Retour</a>
+    </div>
+
+    {% if soumissions %}
+        <table class="tableau-eleves">
+            <thead>
+                <tr>
+                    <th>Devoir</th>
+                    <th>Classe</th>
+                    <th>Note</th>
+                    <th>Commentaire</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in soumissions %}
+                    <tr>
+                        <td>{{ s.devoir.titre }}</td>
+                        <td>{{ s.devoir.classe.nom }}</td>
+                        <td>
+                            <span class="note-affichee {% if s.note >= 10 %}note-bonne{% else %}note-mauvaise{% endif %}">
+                                {{ s.note }}/20
+                            </span>
+                        </td>
+                        <td>{{ s.commentaire|default:"-" }}</td>
+                        <td>{{ s.date_soumission|date:"d/m/Y" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="zone-vide">
+            <p>Aucune note disponible pour le moment.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

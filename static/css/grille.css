@@ -1,0 +1,297 @@
+/* ===== grille.css ===== */
+/* Styles pour la grille d'évaluation */
+
+/* ---- Section grille dans le formulaire de création ---- */
+.section-grille {
+    background-color: #f0f7ff;
+    border: 2px solid #aed6f1;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.grille-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.grille-entete h3 {
+    color: #1a5276;
+    font-size: 17px;
+}
+
+.total-points-affichage {
+    background-color: #1a5276;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.aide-grille {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* ---- Ligne d'un critère ---- */
+.ligne-critere {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.input-critere-titre {
+    flex: 2;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    min-width: 140px;
+}
+
+.input-critere-desc {
+    flex: 3;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    min-width: 150px;
+}
+
+.input-critere-pts {
+    width: 70px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-supprimer-critere {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.btn-supprimer-critere:hover {
+    background-color: #c0392b;
+}
+
+/* ---- Boutons sous la grille ---- */
+.boutons-grille {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-ajouter-critere {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.btn-ajouter-critere:hover {
+    background-color: #1a5276;
+}
+
+.btn-grille-auto {
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.btn-grille-auto:hover {
+    background-color: #6c3483;
+}
+
+/* ---- Grille en lecture seule (vue élève) ---- */
+.grille-lecture-seule {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.grille-lecture-seule h4 {
+    color: #1a5276;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.tableau-grille {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tableau-grille th {
+    background-color: #1a5276;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.tableau-grille td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.tableau-grille tfoot td {
+    background-color: #eaf3fb;
+    font-weight: 600;
+    border-top: 2px solid #1a5276;
+}
+
+.pts-max {
+    text-align: center;
+    font-weight: 600;
+    color: #1a5276;
+}
+
+/* ---- Séparateur OU ---- */
+.separateur-ou {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+/* ---- Aide sous les champs ---- */
+.aide-champ {
+    display: block;
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+/* ---- Page de correction avec grille ---- */
+.titre-grille-correction {
+    color: #1a5276;
+    font-size: 17px;
+    margin: 20px 0 10px 0;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+}
+
+.grille-correction {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.critere-correction-bloc {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.critere-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.critere-info strong {
+    color: #1a5276;
+    font-size: 15px;
+}
+
+.pts-max-badge {
+    background-color: #1a5276;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.critere-desc-texte {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.critere-saisie {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.critere-saisie label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    white-space: nowrap;
+}
+
+.input-note-critere {
+    width: 80px;
+    padding: 6px 10px;
+    border: 2px solid #aed6f1;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    color: #1a5276;
+}
+
+.input-commentaire-critere {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    min-width: 150px;
+}
+
+/* ---- Total de correction ---- */
+.total-correction {
+    background-color: #1a5276;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 16px;
+}
+
+.note-finale-grande {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2ecc71;
+}

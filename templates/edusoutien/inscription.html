@@ -1,0 +1,118 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+
+{% block titre %}EduSoutien - Inscription{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-formulaire">
+
+    <div class="boite-formulaire">
+        <h2 class="titre-formulaire">Créer un compte</h2>
+        <p class="sous-titre-formulaire">Rejoignez EduSoutien gratuitement</p>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <!-- Prénom et Nom côte à côte -->
+            <div class="ligne-deux-champs">
+                <div class="champ-groupe">
+                    <label for="id_prenom">Prénom *</label>
+                    <input type="text" name="prenom" id="id_prenom"
+                           value="{{ formulaire.prenom.value|default:'' }}"
+                           placeholder="Votre prénom" required>
+                    {% if formulaire.prenom.errors %}
+                        <span class="erreur-champ">{{ formulaire.prenom.errors.0 }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ-groupe">
+                    <label for="id_nom">Nom *</label>
+                    <input type="text" name="nom" id="id_nom"
+                           value="{{ formulaire.nom.value|default:'' }}"
+                           placeholder="Votre nom" required>
+                    {% if formulaire.nom.errors %}
+                        <span class="erreur-champ">{{ formulaire.nom.errors.0 }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="champ-groupe">
+                <label for="id_email">Email *</label>
+                <input type="email" name="email" id="id_email"
+                       value="{{ formulaire.email.value|default:'' }}"
+                       placeholder="votre@email.com" required>
+                {% if formulaire.email.errors %}
+                    <span class="erreur-champ">{{ formulaire.email.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Nom d'utilisateur -->
+            <div class="champ-groupe">
+                <label for="id_username">Nom d'utilisateur *</label>
+                <input type="text" name="username" id="id_username"
+                       value="{{ formulaire.username.value|default:'' }}"
+                       placeholder="Exemple : arold2025" required>
+                {% if formulaire.username.errors %}
+                    <span class="erreur-champ">{{ formulaire.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Rôle -->
+            <div class="champ-groupe">
+                <label>Je suis *</label>
+                <div class="choix-role">
+                    <label class="choix-radio">
+                        <input type="radio" name="role" value="eleve" checked>
+                        <span class="radio-label">👨‍🎓 Élève</span>
+                    </label>
+                    <label class="choix-radio">
+                        <input type="radio" name="role" value="enseignant">
+                        <span class="radio-label">👩‍🏫 Enseignant</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="champ-groupe">
+                <label for="id_password1">Mot de passe *</label>
+                <input type="password" name="password1" id="id_password1"
+                       placeholder="Minimum 8 caractères" required>
+                {% if formulaire.password1.errors %}
+                    <span class="erreur-champ">{{ formulaire.password1.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Confirmation mot de passe -->
+            <div class="champ-groupe">
+                <label for="id_password2">Confirmer le mot de passe *</label>
+                <input type="password" name="password2" id="id_password2"
+                       placeholder="Répétez votre mot de passe" required>
+                {% if formulaire.password2.errors %}
+                    <span class="erreur-champ">{{ formulaire.password2.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="bouton-soumettre">
+                Créer mon compte
+            </button>
+        </form>
+
+        <p class="lien-bas">
+            Vous avez déjà un compte ?
+            <a href="{% url 'connexion' %}">Se connecter</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/formulaires.js' %}"></script>
+{% endblock %}

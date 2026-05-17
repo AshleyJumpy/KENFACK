@@ -1,0 +1,75 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+
+{% block titre %}EduSoutien - Tableau de bord Enseignant{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-dashboard">
+
+    <!-- En-tête du dashboard -->
+    <div class="dashboard-entete">
+        <div>
+            <h1>Bonjour, {{ user.first_name }} 👋</h1>
+            <p class="role-badge enseignant-badge">👩‍🏫 Enseignant</p>
+        </div>
+        <a href="{% url 'creer_classe' %}" class="bouton-action vert">
+            + Créer une classe
+        </a>
+    </div>
+
+    <!-- Résumé rapide -->
+    <div class="resume-chiffres">
+        <div class="chiffre-carte">
+            <span class="chiffre">{{ mes_classes.count }}</span>
+            <span class="chiffre-label">Mes classes</span>
+        </div>
+    </div>
+
+    <!-- Liste des classes -->
+    <section class="section-dashboard">
+        <h2>Mes classes</h2>
+
+        {% if mes_classes %}
+            <div class="liste-classes">
+                {% for classe in mes_classes %}
+                    <div class="carte-classe">
+                        <div class="carte-classe-entete">
+                            <h3>{{ classe.nom }}</h3>
+                            <span class="badge-matiere">{{ classe.matiere }}</span>
+                        </div>
+                        <p class="code-acces">
+                            Code d'accès : <strong>{{ classe.code_acces }}</strong>
+                        </p>
+                        <p class="nb-eleves">
+                            {{ classe.inscriptions.count }} élève(s) inscrit(s)
+                        </p>
+                        <div class="carte-classe-actions">
+                            <a href="{% url 'detail_classe' classe.pk %}" class="lien-carte">
+                                Voir la classe →
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="zone-vide">
+                <p>Vous n'avez pas encore créé de classe.</p>
+                <a href="{% url 'creer_classe' %}" class="bouton-action vert">
+                    Créer ma première classe
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

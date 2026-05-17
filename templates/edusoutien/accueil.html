@@ -1,0 +1,103 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+
+{% block titre %}EduSoutien - Accueil{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/accueil.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<!-- SECTION HÉROS (bannière principale) -->
+<section class="hero">
+    <div class="hero-texte">
+        <h1>Bienvenue sur <span class="couleur-verte">EduSoutien</span></h1>
+        <p class="sous-titre">La plateforme qui connecte élèves et enseignants pour un meilleur apprentissage.</p>
+
+        {% if not user.is_authenticated %}
+            <div class="hero-boutons">
+                <a href="{% url 'inscription' %}" class="grand-bouton vert">
+                    Commencer gratuitement
+                </a>
+                <a href="{% url 'connexion' %}" class="grand-bouton blanc">
+                    Se connecter
+                </a>
+            </div>
+        {% else %}
+            <a href="{% url 'tableau_de_bord' %}" class="grand-bouton vert">
+                Aller à mon tableau de bord
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="hero-image">
+        <div class="illustration-hero">
+            📖
+        </div>
+    </div>
+</section>
+
+<!-- SECTION FONCTIONNALITÉS -->
+<section class="fonctionnalites">
+    <h2 class="titre-section">Ce que vous pouvez faire</h2>
+
+    <div class="cartes-fonctionnalites">
+
+        <div class="carte-fonctionnalite">
+            <div class="icone-carte">👩‍🏫</div>
+            <h3>Pour les enseignants</h3>
+            <ul>
+                <li>Créer des classes virtuelles</li>
+                <li>Publier des cours</li>
+                <li>Créer et corriger des devoirs</li>
+                <li>Suivre les performances</li>
+            </ul>
+        </div>
+
+        <div class="carte-fonctionnalite">
+            <div class="icone-carte">👨‍🎓</div>
+            <h3>Pour les élèves</h3>
+            <ul>
+                <li>Rejoindre une classe</li>
+                <li>Consulter les cours</li>
+                <li>Soumettre les devoirs</li>
+                <li>Voir ses notes</li>
+            </ul>
+        </div>
+
+        <div class="carte-fonctionnalite">
+            <div class="icone-carte">🔒</div>
+            <h3>Sécurisé</h3>
+            <ul>
+                <li>Connexion sécurisée</li>
+                <li>Données protégées</li>
+                <li>Accès par code unique</li>
+                <li>Disponible partout</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECTION STATISTIQUES (simple) -->
+<section class="statistiques">
+    <div class="stat-item">
+        <span class="stat-chiffre">100%</span>
+        <span class="stat-label">Gratuit</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-chiffre">24/7</span>
+        <span class="stat-label">Disponible</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-chiffre">∞</span>
+        <span class="stat-label">Cours accessibles</span>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/accueil.js' %}"></script>
+{% endblock %}

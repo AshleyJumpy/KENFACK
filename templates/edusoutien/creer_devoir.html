@@ -1,0 +1,90 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Créer un devoir{% endblock %}
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">
+<link rel="stylesheet" href="{% static 'css/grille.css' %}">
+{% endblock %}
+
+{% block contenu %}
+<div class="page-formulaire">
+    <div class="boite-formulaire large">
+        <h2 class="titre-formulaire">Créer un devoir</h2>
+        <p class="sous-titre-formulaire">Classe : <strong>{{ classe.nom }}</strong></p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Infos de base du devoir -->
+            <div class="champ-groupe">
+                <label>Titre du devoir *</label>
+                <input type="text" name="titre" placeholder="Ex: Exercice sur les boucles" required>
+            </div>
+
+            <div class="champ-groupe">
+                <label>Instructions *</label>
+                <textarea name="description" rows="4" placeholder="Décrivez le devoir en détail..." required></textarea>
+            </div>
+
+            <!-- Fichier du devoir (nouveau !) -->
+            <div class="champ-groupe">
+                <label>📎 Fichier du devoir (facultatif)</label>
+                <input type="file" name="fichier"
+                       accept=".pdf,.doc,.docx,.txt,.png,.jpg">
+                <small class="aide-champ">PDF, Word, image... L'élève pourra le télécharger.</small>
+            </div>
+
+            <div class="champ-groupe">
+                <label>Date limite *</label>
+                <input type="date" name="date_limite" required>
+            </div>
+
+            <!-- GRILLE D'ÉVALUATION -->
+            <div class="section-grille">
+                <div class="grille-entete">
+                    <h3>📊 Grille d'évaluation</h3>
+                    <span class="total-points-affichage">
+                        Total : <strong id="total-pts">0</strong> / 20 pts
+                    </span>
+                </div>
+
+                <p class="aide-grille">
+                    Ajoutez les critères de notation. Le total doit faire 20 points.
+                </p>
+
+                <!-- Tableau des critères -->
+                <div id="liste-criteres">
+                    <!-- Critère 1 par défaut -->
+                    <div class="ligne-critere">
+                        <input type="text" name="critere_titre[]"
+                               placeholder="Ex: Compréhension du sujet" class="input-critere-titre">
+                        <input type="text" name="critere_description[]"
+                               placeholder="Description (facultatif)" class="input-critere-desc">
+                        <input type="number" name="critere_points[]"
+                               placeholder="Pts" min="0" max="20" step="0.5"
+                               class="input-critere-pts" onchange="calculerTotal()">
+                        <button type="button" class="btn-supprimer-critere" onclick="supprimerCritere(this)">✕</button>
+                    </div>
+                </div>
+
+                <div class="boutons-grille">
+                    <button type="button" class="btn-ajouter-critere" onclick="ajouterCritere()">
+                        + Ajouter un critère
+                    </button>
+                    <button type="button" class="btn-grille-auto" onclick="remplirGrilleAuto()">
+                        ✨ Remplir automatiquement
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="bouton-soumettre">Créer le devoir</button>
+        </form>
+
+        <p class="lien-bas"><a href="{% url 'detail_classe' classe.pk %}">← Retour à la classe</a></p>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/grille.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,235 @@
+/* ===== base.css ===== */
+/* Styles communs à TOUTES les pages */
+
+/* Import de la police depuis Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* Reset simple */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corps de la page */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    color: #333333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: #1a5276;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo:hover {
+    color: #aed6f1;
+}
+
+.navbar-droite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bonjour {
+    color: #aed6f1;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.btn-nav {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.btn-nav:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+.btn-nav.btn-vert {
+    background-color: #27ae60;
+}
+
+.btn-nav.btn-vert:hover {
+    background-color: #1e8449;
+}
+
+.btn-nav.btn-rouge {
+    background-color: #c0392b;
+}
+
+.btn-nav.btn-rouge:hover {
+    background-color: #922b21;
+}
+
+/* ===== MESSAGES (notifications) ===== */
+.messages-zone {
+    padding: 10px 30px;
+}
+
+.message {
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.message-success {
+    background-color: #d5f5e3;
+    color: #1e8449;
+    border-left: 4px solid #27ae60;
+}
+
+.message-error {
+    background-color: #fadbd8;
+    color: #922b21;
+    border-left: 4px solid #c0392b;
+}
+
+.message-warning {
+    background-color: #fef9e7;
+    color: #9a7d0a;
+    border-left: 4px solid #f1c40f;
+}
+
+.message-info {
+    background-color: #d6eaf8;
+    color: #1a5276;
+    border-left: 4px solid #2980b9;
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.contenu-principal {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ===== PIED DE PAGE ===== */
+.pied-page {
+    background-color: #1a5276;
+    color: #aed6f1;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ===== UTILITAIRES COMMUNS ===== */
+
+/* Zone vide (quand y a rien à afficher) */
+.zone-vide {
+    text-align: center;
+    padding: 40px;
+    color: #888;
+    background-color: white;
+    border-radius: 10px;
+    border: 2px dashed #ddd;
+}
+
+.zone-vide p {
+    margin-bottom: 15px;
+}
+
+/* Boutons d'action */
+.bouton-action {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.bouton-action:hover {
+    opacity: 0.85;
+}
+
+.bouton-action.vert {
+    background-color: #27ae60;
+    color: white;
+}
+
+.bouton-action.bleu {
+    background-color: #2980b9;
+    color: white;
+}
+
+.bouton-action.orange {
+    background-color: #e67e22;
+    color: white;
+}
+
+/* Petit bouton */
+.bouton-petit {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bouton-petit.vert {
+    background-color: #27ae60;
+    color: white;
+}
+
+.bouton-petit.orange {
+    background-color: #e67e22;
+    color: white;
+}
+
+/* Badge matière */
+.badge-matiere {
+    background-color: #d6eaf8;
+    color: #1a5276;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-matiere.grand {
+    font-size: 14px;
+    padding: 5px 15px;
+}
+
+/* Bouton retour */
+.bouton-retour {
+    display: inline-block;
+    color: #2980b9;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.bouton-retour:hover {
+    text-decoration: underline;
+}
+
+/* Liens */
+a {
+    color: #2980b9;
+}

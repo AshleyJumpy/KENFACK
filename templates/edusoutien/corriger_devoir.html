@@ -1,0 +1,121 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Corriger{% endblock %}
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">
+<link rel="stylesheet" href="{% static 'css/grille.css' %}">
+{% endblock %}
+
+{% block contenu %}
+<div class="page-formulaire">
+    <div class="boite-formulaire large">
+        <h2 class="titre-formulaire">Corriger le devoir</h2>
+
+        <!-- Info élève -->
+        <div class="info-devoir">
+            <p><strong>Élève :</strong>
+                {{ soumission.eleve.first_name }}
+                {{ soumission.eleve.last_name }}
+            </p>
+            <p><strong>Devoir :</strong> {{ soumission.devoir.titre }}</p>
+            <p><strong>Soumis le :</strong>
+                {{ soumission.date_soumission|date:"d/m/Y à H:i" }}
+            </p>
+        </div>
+
+        <!-- Réponse texte de l'élève -->
+        {% if soumission.contenu %}
+        <div class="champ-groupe">
+            <label>Réponse écrite de l'élève :</label>
+            <div class="reponse-eleve">{{ soumission.contenu }}</div>
+        </div>
+        {% endif %}
+
+        <!-- Fichier soumis par l'élève -->
+        {% if soumission.fichier %}
+        <div class="champ-groupe">
+            <label>Fichier soumis :</label>
+            <a href="{{ soumission.fichier.url }}" class="lien-fichier" target="_blank">
+                📎 Télécharger le fichier de l'élève
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- Formulaire de correction -->
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if criteres %}
+            <h3 class="titre-grille-correction">
+                📊 Notation par critère
+            </h3>
+
+            <div class="grille-correction">
+                {% for critere in criteres %}
+                <div class="critere-correction-bloc">
+
+                    <div class="critere-info">
+                        <strong>{{ critere.titre }}</strong>
+                        <span class="pts-max-badge">
+                            / {{ critere.points_max }} pts
+                        </span>
+                    </div>
+
+                    {% if critere.description %}
+                    <p class="critere-desc-texte">
+                        {{ critere.description }}
+                    </p>
+                    {% endif %}
+
+                    <div class="critere-saisie">
+                        <label>Points obtenus :</label>
+                        <input type="number" name="points_{{ critere.pk }}" min="0" max="{{ critere.points_max }}"
+                            step="0.5" value="0" class="input-note-critere" onchange="recalculerTotal()">
+                        <input type="text" name="commentaire_{{ critere.pk }}"
+                            placeholder="Commentaire pour ce critère..." class="input-commentaire-critere">
+                    </div>
+
+                </div>
+                {% endfor %}
+
+                <!-- Total automatique -->
+                <div class="total-correction">
+                    <strong>Note finale :</strong>
+                    <span id="note-finale-affichage" class="note-finale-grande">0</span>
+                    <span>/ 20</span>
+                </div>
+            </div>
+
+            {% else %}
+            <!-- Pas de grille : note manuelle -->
+            <div class="champ-groupe">
+                <label>Note (sur 20) *</label>
+                <input type="number" name="note_manuelle" min="0" max="20" step="0.5"
+                    value="{{ soumission.note|default:'' }}">
+            </div>
+            {% endif %}
+
+            <!-- Commentaire général -->
+            <div class="champ-groupe">
+                <label>Commentaire général</label>
+                <textarea name="commentaire" rows="4" placeholder="Laissez un commentaire à l'élève...">
+{{ soumission.commentaire }}</textarea>
+            </div>
+
+            <button type="submit" class="bouton-soumettre">
+                ✅ Enregistrer la correction
+            </button>
+        </form>
+
+        <p class="lien-bas">
+            <a href="{% url 'detail_classe' soumission.devoir.classe.pk %}">
+                ← Retour à la classe
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_extra %}
+<script src="{% static 'js/grille.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'edusoutien/base.html' %}
+{% load static %}
+{% block titre %}EduSoutien - Soumettre un devoir{% endblock %}
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formulaires.css' %}">
+<link rel="stylesheet" href="{% static 'css/grille.css' %}">
+{% endblock %}
+{% block contenu %}
+<div class="page-formulaire">
+    <div class="boite-formulaire large">
+        <h2 class="titre-formulaire">Soumettre le devoir</h2>
+
+        <!-- Infos du devoir -->
+        <div class="info-devoir">
+            <h3>{{ devoir.titre }}</h3>
+            <p>{{ devoir.description }}</p>
+            <p class="date-limite">📅 Date limite : {{ devoir.date_limite|date:"d/m/Y" }}</p>
+
+            {% if devoir.fichier %}
+                <a href="{{ devoir.fichier.url }}" class="lien-fichier" target="_blank">
+                    📎 Télécharger le fichier du devoir
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- Grille d'évaluation visible pour l'élève -->
+        {% if criteres %}
+            <div class="grille-lecture-seule">
+                <h4>📊 Critères d'évaluation</h4>
+                <table class="tableau-grille">
+                    <thead>
+                        <tr>
+                            <th>Critère</th>
+                            <th>Description</th>
+                            <th>Points max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for critere in criteres %}
+                            <tr>
+                                <td><strong>{{ critere.titre }}</strong></td>
+                                <td>{{ critere.description }}</td>
+                                <td class="pts-max">{{ critere.points_max }} pts</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2"><strong>Total</strong></td>
+                            <td class="pts-max">
+                                <strong>
+                                    {% with total=0 %}
+                                        {% for c in criteres %}{{ c.points_max|add:total }}{% endfor %}
+                                    {% endwith %}
+                                    pts
+                                </strong>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        {% endif %}
+
+        <!-- Formulaire de soumission -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="champ-groupe">
+                <label>Votre réponse (texte)</label>
+                <textarea name="contenu" rows="7"
+                          placeholder="Écrivez votre réponse ici..."></textarea>
+            </div>
+
+            <div class="separateur-ou">— OU —</div>
+
+            <div class="champ-groupe">
+                <label>📎 Envoyer un fichier</label>
+                <input type="file" name="fichier"
+                       accept=".pdf,.doc,.docx,.txt,.png,.jpg">
+                <small class="aide-champ">Vous pouvez envoyer un fichier à la place du texte, ou les deux.</small>
+            </div>
+
+            <button type="submit" class="bouton-soumettre">Envoyer le devoir</button>
+        </form>
+
+        <p class="lien-bas"><a href="{% url 'detail_classe' devoir.classe.pk %}">← Annuler</a></p>
+    </div>
+</div>
+{% endblock %}
